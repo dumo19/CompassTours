@@ -1,0 +1,133 @@
+[
+  {
+    "day": "Day 1",
+    "title": "Arrive in Rome",
+    "description": [
+      "Airport pickup and hotel check-in",
+      "Meet your tour guide and group",
+      "Short orientation walk",
+      "Free time to relax",
+      "Welcome dinner"
+    ],
+    "img": "../img/rome.jpg",
+    "alt": "Rome"
+  },
+  {
+    "day": "Day 2",
+    "title": "Ancient Rome",
+    "description": [
+      "Skip-the-line <strong>Colosseum tour</strong>",
+      "Explore the <strong>Roman Forum</strong>",
+      "Visit <strong>Palatine Hill</strong>",
+      "Free afternoon to explore",
+      "Stop by the <strong>Trevi Forum</strong>"
+    ],
+    "img": "../img/forum.jpg",
+    "alt": "Roman Forum"
+
+  },
+  {
+    "day": "Day 3",
+    "title": "Vatican City",
+    "description": [
+      "<strong>Vatican Museums tour</strong>",
+      "See the <strong>Sistine Chapel</strong>",
+      "Visit <strong>St. Peter's Basilica</strong>",
+      "Lunch break near the Vatican",
+      "Free afternoon for sightseeing"
+    ],
+    "img": "../img/vatican.jpg",
+    "alt": "Vatican City"
+  },
+  {
+    "day": "Day 4",
+    "title": "Amalfi Coast",
+    "description": [
+      "Guided <strong>tour of Pompeii</strong>",
+      "Scenic <strong>Amalfi Coast drive</strong>",
+      "Free time in <strong>Positano</strong>",
+      "Beach, shopping, or photos",
+      "Return to Rome in the evening"
+    ],
+    "img": "../img/amalfi.jpg",
+    "alt": "Amalfi Coast"
+  },
+  {
+    "day": "Day 5",
+    "title": "Travel to Florence",
+    "description": [
+      "High-speed train to Florence",
+      "Walking tour of top landmarks",
+      "Visit artisian shops",
+      "Free time for museums or markets",
+      "Sunset viewpoint over the city"
+    ],
+    "img": "../img/florence.jpg",
+    "alt": "Florence"
+  },
+  {
+    "day": "Day 6",
+    "title": "Tuscany Day Trip",
+    "description": [
+      "Drive through the <strong>Chianti countryside</strong>",
+      "Vineyard tour and wine tasting",
+      "Tuscan lunch",
+      "Relaxing afternon",
+      "Evening free in Florence"
+    ],
+    "img": "../img/tuscany.jpg",
+    "alt": "Tuscany"
+  },
+  {
+    "day": "Day 7",
+    "title": "Pisa & Lucca",
+    "description": [
+      "Visit the <strong>Leaning Tower of Pisa</strong>",
+      "Explore <strong>Miracle Square</strong>",
+      "Walk or bike Lucca's city walls",
+      "Discover Lucca's old town",
+      "Return to Florence for dinner"
+    ],
+    "img": "../img/lucca.jpg",
+    "alt": "Lucca"
+  },
+  {
+    "day": "Day 8",
+    "title": "Arrive in Venice",
+    "description": [
+      "Train to Venice + water taxi",
+      "Tour of <strong>St. Mark's</strong> & <strong>Rialto</strong>",
+      "Optional <strong>Doge's Palace</strong> visit",
+      "Gondola ride opportunity",
+      "Free time along the canals"
+    ],
+    "img": "../img/rialto.jpg",
+    "alt": "Rialto"
+  },
+  {
+    "day": "Day 9",
+    "title": "Venice Islands",
+    "description": [
+      "Boat trip to <strong>Murano</strong>",
+      "Glassblowing demonstration",
+      "Visit colorful <strong>Burano</strong>",
+      "Explore historic <strong>Torcello</strong>",
+      "farewell dinner"
+    ],
+    "img": "../img/murano.jpg",
+    "alt": "Murano"
+  },
+  {
+    "day": "Day 10",
+    "title": "Departure",
+    "description": [
+      "Breakfast and checkout",
+      "Private airport transfer",
+      "Help with flights and luggage",
+      "Finals goodbyes to the group",
+      "End of tour"
+    ],
+    "img": "../img/st-marks.jpg",
+    "alt": "St. Mark's"
+  }
+]

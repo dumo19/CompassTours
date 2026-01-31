@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+body {
+  font-family: "Roboto";
+  background-color: #f5f5f5;
+}
+
+#form-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#form-container {
+  background-color: white;
+  padding: 50px;
+  border-radius: 10px;
+  width: fit-content;
+  box-shadow: 3px 3px 7px 0px lightgrey;
+}
+
+#form-header {
+  margin-top: 0px;
+  font-family: "Playfair Display";
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  font-family: "Roboto";
+}
+
+.form-row {
+  display: flex;
+  flex-direction: row;
+  /* justify-content: space-between; */
+  /* background-color: pink; */
+  width: 100%;
+  gap: 20px;
+}
+
+.form-row label {
+  display: flex;
+  flex-direction: column;
+  /* font-weight: bold; */
+  flex: 1;
+  font-size: 16px;
+  /* background-color: red; */
+  width: 100%;
+}
+
+.form-row input {
+  display: flex;
+  margin-top: 3px;
+  font-size: 16px;
+  /* border-radius: 100px; */
+  /* padding-left: 10px; */
+  /* border-bottom: 1px solid blue; */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#login-error,
+#register-error,
+#signup-error {
+  color: red;
+}
+
+button {
+  background-color: #1592ff;
+  border-radius: 100px;
+  padding: 10px;
+  width: 100px;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#create-user-form > button {
+  width: 200px;
+}
+
+#create-account-link {
+  font-size: 12px;
+}

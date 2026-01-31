@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Compass Tours Login</title>
+    <!-- <link rel="stylesheet" href="../css/styles.css" /> -->
+    <link rel="stylesheet" href="../css/nav-bar.css" />
+    <link rel="stylesheet" href="../css/form.css" />
+  </head>
+
+  <body>
+    <nav id="nav-bar">
+      <div id="nav-right">
+        <div id="home-link">Compass Tours</div>
+      </div>
+      <!-- dynamically build left side -->
+      <div id="nav-left"></div>
+    </nav>
+
+    <div id="form-wrapper">
+      <div id="form-container">
+        <h1 id="form-header">Log In</h1>
+        <p id="login-error"></p>
+
+        <form id="form">
+          <div class="form-row">
+            <label
+              >Username
+              <input
+                id="username"
+                name="username"
+                type="text"
+                size="25"
+                maxlength="25"
+              />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label
+              >Password
+              <input
+                id="password"
+                name="password"
+                type="password"
+                size="25"
+                maxlength="25"
+              />
+            </label>
+          </div>
+
+          <button type="submit">Login</button>
+          <a href="create-account.html" id="create-account-link"
+            >Don't have an account?</a
+          >
+        </form>
+      </div>
+    </div>
+
+    <script src="../js/nav-bar.js"></script>
+
+    <script>
+      const form = document.getElementById("form");
+
+      form.addEventListener("submit", (e) => {
+        console.log("login pressed");
+        e.preventDefault();
+
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        fetch("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: username, password: password }),
+        }).then((res) => {
+          const status = res.status;
+          console.log("login status:", status);
+          if (status === 200) {
+            window.location.href = "/index.html";
+          } else if (status === 401) {
+            document.getElementById("login-error").textContent =
+              "Username or password is incorrect";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

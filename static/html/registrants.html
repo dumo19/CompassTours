@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Compass Tours Registrants</title>
+    <link rel="stylesheet" href="../css/registrants.css" />
+    <link rel="stylesheet" href="../css/nav-bar.css" />
+  </head>
+
+  <body>
+    <nav id="nav-bar">
+      <div id="nav-right">
+        <div id="home-link">Compass Tours</div>
+      </div>
+      <!-- dynamically build left side -->
+      <div id="nav-left"></div>
+    </nav>
+
+    <div id="table-container">
+      <h2 id="table-title">Italy Registrants</h2>
+
+      <form id="filter-form">
+        <label>
+          Sort by:
+          <select name="sort-by" required>
+            <!-- <option disabled selected value>Select an option</option> -->
+            <option value="first_name">First Name</option>
+            <option value="last_name">Last Name</option>
+            <option value="state">State/Region</option>
+            <option value="country">Country</option>
+            <option value="people">Travelers</option>
+          </select>
+        </label>
+
+        <div id="order-buttons">
+          <label>
+            Ascending
+            <input type="radio" name="order" value="ASC" checked />
+          </label>
+          <label>
+            Descending
+            <input type="radio" name="order" value="DESC" />
+          </label>
+        </div>
+
+        <div id="status-buttons">
+          <label>
+            All
+            <input type="radio" name="status" value="all" checked />
+          </label>
+          <label>
+            Confirmed
+            <input type="radio" name="status" value="Confirmed" />
+          </label>
+          <label>
+            In Progress
+            <input type="radio" name="status" value="In Progress" />
+          </label>
+        </div>
+      </form>
+
+      <div id="registrants-table">
+        <div class="row" id="header-row">
+          <div class="header fname-col">First Name</div>
+          <div class="header lname-col">Last Name</div>
+          <div class="header street-col">Street</div>
+          <div class="header city-col">City</div>
+          <div class="header state-col">State/Region</div>
+          <div class="header country-col">Country</div>
+          <div class="header phone-col">Phone Number</div>
+          <div class="header email-col">Email</div>
+          <div class="header travelers-col">#</div>
+          <div class="header status-col">Confirmed?</div>
+          <div class="header edit-col">Edit Info</div>
+          <div class="header delete-col">Remove</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function makeTable(sort, order, status) {
+        // console.log(sort, order, status);
+        fetch(`/travelers-info/${sort}/${order}/${status}`)
+          .then((res) => res.json())
+          .then((data) => {
+            fillTable(data);
+          })
+          .catch((error) => {
+            console.error("error building table:", error);
+          });
+      }
+
+      const filterForm = document.getElementById("filter-form");
+
+      filterForm.addEventListener("change", () => {
+        const sort = filterForm.elements["sort-by"].value;
+        const order = filterForm.elements["order"].value;
+        const status = filterForm.elements["status"].value;
+
+        const table = document.getElementById("registrants-table");
+
+        Array.from(table.children).forEach((child) => {
+          if (child.id !== "header-row") {
+            child.remove();
+          }
+        });
+
+        makeTable(sort, order, status);
+      });
+
+      function deleteTraveler(id) {
+        console.log("deleteTraveler");
+        fetch(`/delete-traveler/${id}`, { method: "DELETE" })
+          .then((res) => {
+            if (res.status === 200) {
+              window.location.reload();
+            }
+          })
+          .catch((error) => {
+            console.error(error);
+          });
+      }
+
+      function editTraveler(id) {
+        console.log(`/edit-traveler/${id}`);
+        window.location.href = `/edit-traveler/${id}`;
+
+        // const response = fetch(`/edit-travelers/${id}`, {method: 'GET'});
+
+        // if (response.ok) {
+
+        // }
+      }
+
+      function changeStatus(id, newStatus) {
+        fetch(`/change-status/${id}/${newStatus}`, { method: "POST" }).catch(
+          (error) => console.error(error),
+        );
+      }
+
+      function fillTable(travelers) {
+        console.log("filling table...");
+        const table = document.getElementById("registrants-table");
+
+        travelers.forEach((t) => {
+          const tableRow = document.createElement("div");
+          tableRow.classList.add("row");
+
+          const cells = [
+            t.first_name,
+            t.last_name,
+            t.street,
+            t.city,
+            t.state,
+            t.country,
+            t.phone_number,
+            t.email,
+            t.people,
+          ];
+
+          const classAttr = [
+            "fname-col",
+            "lname-col",
+            "street-col",
+            "city-col",
+            "state-col",
+            "country-col",
+            "phone-col",
+            "email-col",
+            "travelers-col",
+          ];
+
+          for (let i = 0; i < cells.length; i++) {
+            const cell = document.createElement("div");
+            cell.textContent = cells[i];
+            cell.classList.add(classAttr[i]);
+            tableRow.append(cell);
+          }
+
+          // cells.forEach((text) => {
+          //   const cell = document.createElement("div");
+          //   cell.textContent = text
+          //   tableRow.append(cell);
+          // })
+
+          // create status check
+          const statusCell = document.createElement("div");
+          const checkBox = document.createElement("input");
+          checkBox.type = "checkbox";
+          checkBox.checked = t.status === "Confirmed";
+
+          checkBox.addEventListener("change", (event) => {
+            if (event.target.checked) {
+              changeStatus(t.id, "Confirmed");
+            } else {
+              changeStatus(t.id, "In Progress");
+            }
+          });
+
+          statusCell.appendChild(checkBox);
+          // document.getElementById("status-column").appendChild(statusCell)
+          statusCell.classList.add("status-col");
+          tableRow.append(statusCell);
+
+          // create edit button
+          const editCell = document.createElement("div");
+          const editButton = document.createElement("div");
+          editButton.textContent = "Edit";
+          editButton.classList.add("flat-button", "edit-button");
+          editButton.onclick = () => editTraveler(t.id);
+          editCell.appendChild(editButton);
+          editCell.classList.add("edit-col");
+
+          tableRow.appendChild(editCell);
+
+          // create delete button
+          const deleteCell = document.createElement("div");
+          const deleteButton = document.createElement("div");
+          deleteButton.textContent = "Delete";
+          deleteButton.classList.add("flat-button", "delete-button");
+          deleteButton.onclick = () => deleteTraveler(t.id);
+          deleteCell.appendChild(deleteButton);
+          deleteCell.classList.add("delete-col");
+
+          tableRow.append(deleteCell);
+          table.append(tableRow);
+        });
+      }
+      window.onload = () => makeTable("first_name", "ASC", "all");
+    </script>
+    <script src="../js/nav-bar.js"></script>
+  </body>
+</html>

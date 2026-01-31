@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Compass Tours Register</title>
+    <!-- <link rel="stylesheet" href="../css/styles.css" /> -->
+    <!-- <link rel="stylesheet" href="../css/signup.css" /> -->
+    <link rel="stylesheet" href="../css/nav-bar.css" />
+    <link rel="stylesheet" href="../css/form.css" />
+  </head>
+
+  <body>
+    <nav id="nav-bar">
+      <div id="nav-right">
+        <div id="home-link">Compass Tours</div>
+      </div>
+      <!-- dynamically build left side -->
+      <div id="nav-left"></div>
+    </nav>
+
+    <div id="form-wrapper">
+      <div id="form-container">
+        <h1 id="form-header">Register</h1>
+        <p id="register-error"></p>
+        <form id="register-form">
+          <div class="form-row">
+            <label
+              >First Name
+              <input
+                name="first_name"
+                type="text"
+                size="25"
+                maxlength="30"
+                required
+              />
+            </label>
+            <label
+              >Last Name
+              <input
+                name="last_name"
+                type="text"
+                size="25"
+                maxlength="30"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label
+              >Street
+              <input
+                name="street"
+                type="text"
+                size="25"
+                maxlength="50"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label
+              >City
+              <input
+                name="city"
+                type="text"
+                size="25"
+                maxlength="30"
+                required
+              />
+            </label>
+            <label
+              >State/Region
+              <input
+                name="state"
+                type="text"
+                size="25"
+                maxlength="30"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label
+              >Country
+              <input
+                name="country"
+                type="text"
+                size="25"
+                maxlength="30"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label
+              >Phone Number
+              <input
+                name="phone_number"
+                type="tel"
+                size="25"
+                maxlength="15"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label
+              >Email Address
+              <input
+                name="email"
+                type="email"
+                size="25"
+                maxlength="50"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label
+              >Travelers
+              <input name="people" type="number" min="1" max="15" required />
+            </label>
+          </div>
+
+          <button type="submit">Register</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("register-form");
+
+      form.addEventListener("submit", (e) => {
+        console.log("register pressed");
+        e.preventDefault();
+
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        fetch("/register-user", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        }).then((res) => {
+          const status = res.status;
+          console.log("register status:", status);
+          if (status === 200) {
+            window.location.href = "/index.html";
+          } else if (status === 409) {
+            document.getElementById("register-error").textContent =
+              "User already registered";
+          }
+        });
+      });
+    </script>
+
+    <script src="../js/nav-bar.js"></script>
+  </body>
+</html>

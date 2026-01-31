@@ -1,0 +1,20 @@
+{
+  "name": "finalproject",
+  "version": "1.0.0",
+  "description": "giuded tours website",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Aidan DuMond",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "mysql2": "^3.15.3",
+    "prettier": "^3.7.4",
+    "pug": "^3.0.3"
+  }
+}

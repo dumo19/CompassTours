@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+#nav-bar {
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 3px 3px 7px 0px lightgrey;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  padding: 8px 15px;
+  align-items: center;
+  background-color: white;
+  /* color: white; */
+}
+
+#nav-right > div {
+  cursor: pointer;
+}
+
+#nav-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+#nav-left > div {
+  cursor: pointer;
+}
+
+.logout-button,
+.login-button,
+.delete-button {
+  background-color: #1592ff;
+  padding: 10px;
+  border-radius: 100px;
+  color: white;
+  font-size: 14px;
+}
+
+.delete-button {
+  background-color: red;
+}
+
+.session-display {
+  font-size: 18px;
+  font-weight: bold;
+  /* color: #1592ff; */
+}
+
+/* .delete-button {
+  background-color: #1592ff;
+  padding: 8px;
+  border-radius: 10px;
+  color: white
+} */
+
+#home-link {
+  font-family: "Playfair Display";
+  font-size: 36px;
+  font-weight: bold;
+}

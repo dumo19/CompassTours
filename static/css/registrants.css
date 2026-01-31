@@ -1,0 +1,96 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+body {
+  font-family: "Roboto";
+  background-color: #f5f5f5;
+}
+
+#table-container {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+#table-title {
+  font-family: "Playfair Display";
+}
+
+#registrants-table {
+  /* display: flex;
+  flex-direction: column;
+  background-color: pink; */
+
+  display: grid;
+  grid-template-columns: repeat(12, auto);
+}
+
+#registrants-table .row {
+  /* display: grid; */
+  /* grid-template-columns: repeat(12, auto); */
+  /* justify-content: space-between; */
+  /* border: 1px solid black; */
+  display: contents;
+  box-shadow: 3px 3px 7px 0px lightgrey;
+}
+
+#registrants-table .header {
+  font-weight: bold;
+  border-bottom: 4px solid #1592ff;
+}
+
+#registrants-table .row :not(.header) {
+  border-bottom: 1px solid lightgrey;
+}
+
+/* #registrants-table .row .fname-col {
+  width: minmax(50px, 100px);
+} */
+
+#registrants-table .row div {
+  display: flex;
+  /* border: 1px solid black; */
+  /* justify-content: center; */
+  align-items: center;
+  padding: 10px 0px;
+}
+
+#registrants-table .row .travelers-col {
+  justify-content: center;
+}
+
+#registrants-table .row .status-col {
+  justify-content: center;
+}
+
+#registrants-table .row .edit-col {
+  justify-content: center;
+}
+
+#registrants-table .row .delete-col {
+  justify-content: center;
+}
+
+.flat-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+.edit-button {
+  /* all:unset; */
+  border: none;
+  color: #1592ff;
+  border: 2px solid #1592ff;
+  background-color: white;
+  outline: none;
+  box-shadow: none;
+}
+
+.delete-button {
+  /* all:unset; */
+  color: white;
+  background-color: #1592ff;
+}
