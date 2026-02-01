@@ -1,15 +1,15 @@
 import express, { request, response } from "express";
 import { urlencoded } from "express";
-// import { createConnection } from "mysql2";
 import mysql2 from "mysql2/promise"; // create mysql2 object
 import session from "express-session";
 import bcrypt from "bcryptjs";
+import dotenv from "dotenv";
 
-const PORT = 8053;
-const USERNAME = "C4131F25S2U8";
-const PASSWORD = "gopher19";
-
-const SALT_ROUNDS_COUNT = 10;
+dotenv.config();
+const PORT = process.env.PORT || 3033;
+const USERNAME = process.env.USERNAME;
+const PASSWORD = process.env.PASSWORD;
+const SALT_ROUNDS_COUNT = process.env.SALT_ROUNDS_COUNT;
 
 const app = express(); // instantiate express
 app.use(express.json());
